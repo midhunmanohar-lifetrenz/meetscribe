@@ -35,7 +35,13 @@ settings:
       ENABLE_TESTABILITY: YES
       DEBUG_INFORMATION_FORMAT: dwarf
     Release:
-      SWIFT_OPTIMIZATION_LEVEL: "-O"
+      # Size: -Osize, and local symbols stripped from the shipped executables (the
+      # dSYM keeps them for crash reports). Saves about 17 MB; see docs/CHANGELOG.md.
+      SWIFT_OPTIMIZATION_LEVEL: "-Osize"
+      DEPLOYMENT_POSTPROCESSING: YES
+      STRIP_INSTALLED_PRODUCT: YES
+      STRIP_STYLE: non-global
+      COPY_PHASE_STRIP: YES
       SWIFT_COMPILATION_MODE: wholemodule
       DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
       VALIDATE_PRODUCT: YES

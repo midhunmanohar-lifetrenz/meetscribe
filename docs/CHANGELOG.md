@@ -1,5 +1,10 @@
 # Changes
 
+## 9 Dec 2026 — smaller app
+
+- Release builds use `-Osize` and strip local symbols: the app went from 92 MB to 77 MB (the program from 49 MB to 35 MB; the DMG from 66 MB to a smaller, LZMA-compressed image). Crash reports stay readable through the dSYM.
+- Not changed: the 21 MB speaker models (shrinking them risks accuracy), the Help videos (already about 0.4 Mbit/s) and Intel support. An Apple-Silicon-only build would be 58 MB, but Intel support for Apple's speech engine and FluidAudio is unconfirmed either way.
+
 ## 9 Dec 2026 (later): Accuracy, measured
 
 - **New benchmark** `scripts/testing/accuracy-bench.sh`: the same spoken script (synthetic voices, no microphone, nothing played aloud) goes through the on-device recogniser in several variants and the word error rate is printed. Synthetic voices are cleaner than real people, so compare rows with each other, not with real life.
