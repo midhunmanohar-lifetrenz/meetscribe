@@ -1,0 +1,44 @@
+{
+ "output": "04-managing-recordings.mp4",
+ "voice": "com.apple.siri.natural.Riya",
+ "slides": [
+  {
+   "image": null,
+   "heading": "Managing recordings",
+   "caption": "Find, share and clean up.",
+   "narration": "Finally, a quick look at managing your recordings."
+  },
+  {
+   "image": "../tutorial/images/14-all-recordings-search.png",
+   "heading": "Find any meeting",
+   "caption": "Show all, then search by title, name or date.",
+   "narration": "The panel lists your six newest meetings. Show all lists every recording, with search by title, name or date."
+  },
+  {
+   "image": "../tutorial/images/12-move-to-trash.png",
+   "heading": "Delete safely",
+   "caption": "More, Move to Trash. It asks first.",
+   "narration": "To delete a recording, use More, then Move to Trash. It asks first, and Finder can put it back."
+  },
+  {
+   "image": "../tutorial/images/13-clear-all.png",
+   "heading": "Clear everything",
+   "caption": "Clear moves all recordings not in use to the Trash.",
+   "narration": "Clear moves every recording that is not in use to the Trash, after asking."
+  },
+  {
+   "image": "../tutorial/images/15-settings.png",
+   "heading": "Settings and sharing",
+   "caption": "Your name, language and automatic transcripts; what Claude can see.",
+   "narration": "In Settings you choose your name, the transcript language, and automatic transcription. You also control what Claude can see: only the meetings you send, unless you share all. Stop Sharing All hides them again."
+  },
+  {
+   "image": null,
+   "heading": "That's it",
+   "caption": "The full guide: docs/tutorial/MeetScribe-Tutorial.pdf",
+   "narration": "That's it. The full tutorial has every detail."
+  }
+ ],
+ "music": "music-bed.m4a",
+ "musicLevel": -8
+}

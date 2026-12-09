@@ -1,0 +1,56 @@
+{
+ "output": "01-getting-started.mp4",
+ "voice": "com.apple.siri.natural.Riya",
+ "slides": [
+  {
+   "image": null,
+   "heading": "MeetScribe: getting started",
+   "caption": "Record any meeting on your Mac, without a bot.",
+   "narration": "Welcome to MeetScribe. In about a minute, you'll record your first meeting, without any bot joining the call."
+  },
+  {
+   "image": "../tutorial/images/19-menu-bar-icons.png",
+   "heading": "It lives in the menu bar",
+   "caption": "The icon shows: ready, recording with the time, paused, or saving.",
+   "narration": "MeetScribe lives in the menu bar. The icon shows whether it is ready, recording with the running time, paused, or saving."
+  },
+  {
+   "image": "../tutorial/images/01-first-launch.png",
+   "heading": "Allow two permissions, once",
+   "caption": "System audio hears the others. The microphone records you.",
+   "narration": "The first time, allow two permissions: system audio, to hear the other people in the meeting, and the microphone, for your own voice. macOS asks only once."
+  },
+  {
+   "image": "../tutorial/images/02-ready-to-record.png",
+   "heading": "Start recording",
+   "caption": "Type a title and who you are meeting with, check the spoken language, then click Start Recording.",
+   "narration": "Join your call as usual. Type a title and, for a one to one call, the other person's name. Check the spoken language: for a meeting that mixes English with Malayalam or Hindi, choose Mixed Indian languages. Then click Start Recording."
+  },
+  {
+   "image": "../tutorial/images/03-recording.png",
+   "heading": "While you talk",
+   "caption": "The timer runs; two meters show the meeting audio and your microphone.",
+   "narration": "While recording, the timer runs, and two meters show the meeting audio and your microphone."
+  },
+  {
+   "image": "../tutorial/images/22-recording-paused.png",
+   "heading": "Need a break? Pause",
+   "caption": "Nothing is recorded until you click Resume.",
+   "narration": "Need a break, or a part that should not be recorded? Click Pause. Nothing is recorded until you click Resume, and the paused part is left out of the recording and the transcript."
+  },
+  {
+   "image": "../tutorial/images/04-recording-silent-meeting-audio.png",
+   "heading": "If the meeting audio is silent",
+   "caption": "Press Reconnect. Recording continues.",
+   "narration": "If the meeting audio stays silent while people are talking, press Reconnect. Recording continues."
+  },
+  {
+   "image": "../tutorial/images/05-saving-and-transcribing.png",
+   "heading": "Stop & Save",
+   "caption": "Saving runs in the background, so the next meeting can start right away.",
+   "narration": "Click Stop and Save at the end. Saving runs in the background, so you can start your next meeting straight away."
+  }
+ ],
+ "music": "music-bed.m4a",
+ "musicLevel": -8
+}

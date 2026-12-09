@@ -1,0 +1,137 @@
+{
+ "live: auto-transcribe-recovered": {
+  "date": "2026-12-07 15:50",
+  "detail": "recovered recording transcribed automatically",
+  "status": "PASS"
+ },
+ "live: auto-transcribe-saved": {
+  "date": "2026-12-07 09:48",
+  "detail": "transcribed after saving",
+  "status": "PASS"
+ },
+ "live: back-to-back": {
+  "date": "2026-12-07 09:48",
+  "detail": "second started while the first was saving; both saved",
+  "status": "PASS"
+ },
+ "live: claude-registration (read-only)": {
+  "date": "2026-12-07 15:50",
+  "detail": "Claude app: /Applications/MeetScribe.app/Contents/MacOS/meetscribe-mcp; Claude Code: /Applications/MeetScribe.app/Contents/MacOS/meetscribe-mcp",
+  "status": "PASS"
+ },
+ "live: crash-during-recording": {
+  "date": "2026-12-07 09:49",
+  "detail": "recovered at the next launch",
+  "status": "PASS"
+ },
+ "live: crash-recovery": {
+  "date": "2026-12-07 15:50",
+  "detail": "raw tracks saved at launch, marked Recovered",
+  "status": "PASS"
+ },
+ "live: echo-removal": {
+  "date": "2026-12-07 15:49",
+  "detail": "meeting audio heard by the mic removed (7 lines); own lines kept",
+  "status": "PASS"
+ },
+ "live: help-opens": {
+  "date": "2026-12-07 15:50",
+  "detail": "Help window opened at Minutes with Claude; guide and 4 videos bundled",
+  "status": "PASS"
+ },
+ "live: mcp-handshake": {
+  "date": "2026-12-07 15:50",
+  "detail": "protocol 2025-06-18, 5 tools, meeting_minutes prompt",
+  "status": "PASS"
+ },
+ "live: mcp-read-and-save": {
+  "date": "2026-12-07 15:50",
+  "detail": "transcript header with meeting_id; 'MOM' saved as 'MOM - ZZ Test synthetic meeting.md'; save by 'latest' refused",
+  "status": "PASS"
+ },
+ "live: name-correction": {
+  "date": "2026-12-07 15:49",
+  "detail": "'Vanda' (missing h) corrected to 'Vandha'",
+  "status": "PASS"
+ },
+ "live: no-network": {
+  "date": "2026-12-07 15:49",
+  "detail": "no network connections while transcribing",
+  "status": "PASS"
+ },
+ "live: quit-while-recording": {
+  "date": "2026-12-07 09:48",
+  "detail": "saved before quitting",
+  "status": "PASS"
+ },
+ "live: single-instance": {
+  "date": "2026-12-07 15:50",
+  "detail": "second copy handed over and quit",
+  "status": "PASS"
+ },
+ "live: start-with-title-and-names": {
+  "date": "2026-12-07 09:47",
+  "detail": "recording started with participants [Vandha]",
+  "status": "PASS"
+ },
+ "live: start-without-title": {
+  "date": "2026-12-07 09:48",
+  "detail": "called Meeting",
+  "status": "PASS"
+ },
+ "live: stop-and-save": {
+  "date": "2026-12-07 09:48",
+  "detail": "system/mic/meeting .m4a written, raw files removed",
+  "status": "PASS"
+ },
+ "live: stop-while-starting": {
+  "date": "2026-12-07 09:48",
+  "detail": "ended as ready",
+  "status": "PASS"
+ },
+ "live: transcribe-synthetic-meeting": {
+  "date": "2026-12-07 15:49",
+  "detail": "7 turns, speakers Midhun/Vandha",
+  "status": "PASS"
+ },
+ "live: url-duplicate": {
+  "date": "2026-12-07 09:48",
+  "detail": "second toggle within 1 s ignored",
+  "status": "PASS"
+ },
+ "live: url-launches-app": {
+  "date": "2026-12-07 09:48",
+  "detail": "app started and began recording",
+  "status": "PASS"
+ },
+ "live: url-open-folder": {
+  "date": "2026-12-07 09:49",
+  "detail": "Finder opened the recordings folder",
+  "status": "PASS"
+ },
+ "live: url-pause-idle": {
+  "date": "2026-12-07 15:50",
+  "detail": "pause link while idle says there is nothing to pause",
+  "status": "PASS"
+ },
+ "live: url-start-stop": {
+  "date": "2026-12-07 09:48",
+  "detail": "start and stop links worked",
+  "status": "PASS"
+ },
+ "live: url-transcribe-existing": {
+  "date": "2026-12-07 15:49",
+  "detail": "said it already has a transcript; nothing redone",
+  "status": "PASS"
+ },
+ "live: url-transcribe-force": {
+  "date": "2026-12-07 15:50",
+  "detail": "force=1 redid the transcript",
+  "status": "PASS"
+ },
+ "render: all": {
+  "date": "2026-12-07 15:50",
+  "detail": "23 panel states rendered to build.noindex/screenshots (review them by eye)",
+  "status": "PASS"
+ }
+}

@@ -1,0 +1,173 @@
+name: MeetScribe
+options:
+  bundleIdPrefix: com.lifetrenz
+  deploymentTarget:
+    macOS: "14.4"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  # The xcodegen install on this Mac has no setting presets, so every setting the
+  # targets need is spelled out below instead of relying on presets.
+  settingPresets: none
+
+settings:
+  base:
+    SDKROOT: macosx
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.4"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    ALWAYS_SEARCH_USER_PATHS: NO
+    # No separate MeetScribe.debug.dylib in Debug builds (only needed for SwiftUI
+    # previews); it would be one more piece of code to sign.
+    ENABLE_DEBUG_DYLIB: NO
+    CLANG_ENABLE_MODULES: YES
+    CLANG_ENABLE_OBJC_ARC: YES
+    ENABLE_STRICT_OBJC_MSGSEND: YES
+    GCC_NO_COMMON_BLOCKS: YES
+  configs:
+    Debug:
+      SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+      GCC_OPTIMIZATION_LEVEL: "0"
+      ONLY_ACTIVE_ARCH: YES
+      ENABLE_TESTABILITY: YES
+      DEBUG_INFORMATION_FORMAT: dwarf
+    Release:
+      SWIFT_OPTIMIZATION_LEVEL: "-O"
+      SWIFT_COMPILATION_MODE: wholemodule
+      DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+      VALIDATE_PRODUCT: YES
+
+packages:
+  # Speaker separation, pinned to one exact release (c95fd7a2b744a70d6c58631093d5b6f8eabc81cd).
+  FluidAudio:
+    url: https://github.com/FluidInference/FluidAudio.git
+    exactVersion: 0.18.6
+
+targets:
+  MeetScribe:
+    type: application
+    platform: macOS
+    sources:
+      - path: MeetScribe
+        excludes:
+          - "**/*.md"
+          - "Help/**"
+          - "Help"
+          - "SpeakerModels/**"
+          - "SpeakerModels"
+      # The built-in guide (scripts/docs/build-help.sh), copied as one folder so its
+      # images/ and videos/ keep their relative paths.
+      - path: MeetScribe/Help
+        type: folder
+        buildPhase: resources
+      # The speaker-separation models (docs/testing/spike-speaker-models.sha256 lists
+      # their hashes); the app never downloads them.
+      - path: MeetScribe/SpeakerModels
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lifetrenz.meetscribe
+        PRODUCT_NAME: MeetScribe
+        INFOPLIST_FILE: MeetScribe/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: MeetScribe/MeetScribe.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        COMBINE_HIDPI_IMAGES: YES
+        # scripts/build.sh signs the finished app itself (stable Apple Development
+        # identity when available) so that macOS keeps the permissions across rebuilds.
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+    dependencies:
+      - package: FluidAudio
+      # The Claude connector ships inside the app (Contents/MacOS/meetscribe-mcp).
+      - target: meetscribe-mcp
+        embed: true
+        copy:
+          destination: executables
+
+  # The MeetScribe connector for Claude (MCP server over stdio).
+  meetscribe-mcp:
+    type: tool
+    platform: macOS
+    sources:
+      - path: MCP
+      - path: MeetScribe/Support/Log.swift
+      - path: MeetScribe/Storage/SessionMetadata.swift
+      - path: MeetScribe/Storage/RecordingStore.swift
+      - path: MeetScribe/Storage/MeetingLibrary.swift
+      - path: MeetScribe/Storage/ConnectorHeartbeat.swift
+      - path: MeetScribe/Storage/RunningProcesses.swift
+      - path: MeetScribe/Transcript/TranscriptModel.swift
+      - path: MeetScribe/Transcript/TranscriptFormatter.swift
+    settings:
+      base:
+        PRODUCT_NAME: meetscribe-mcp
+        PRODUCT_BUNDLE_IDENTIFIER: com.lifetrenz.meetscribe.mcp
+        ENABLE_HARDENED_RUNTIME: YES
+        SKIP_INSTALL: YES
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+
+  MeetScribeTests:
+    type: bundle.unit-test
+    platform: macOS
+    # Hostless tests: the pure logic and AVFoundation file pipeline are compiled
+    # straight into the test bundle, so running tests never launches the app or
+    # touches the microphone / system audio permissions.
+    sources:
+      - path: MeetScribeTests
+      - path: MeetScribe/Support/Log.swift
+      - path: MeetScribe/Support/HostClock.swift
+      - path: MeetScribe/Support/URLCommand.swift
+      - path: MeetScribe/Support/HelpAnchors.swift
+      - path: MeetScribe/Storage/SessionMetadata.swift
+      - path: MeetScribe/Storage/RecordingStore.swift
+      - path: MeetScribe/Storage/FolderLock.swift
+      - path: MeetScribe/Recording/TrackWriter.swift
+      - path: MeetScribe/Recording/PauseTimeline.swift
+      - path: MeetScribe/Recording/AudioMath.swift
+      - path: MeetScribe/Recording/CaptureRing.swift
+      - path: MeetScribe/UI/Symbols.swift
+      - path: MeetScribe/Processing/Finalizer.swift
+      - path: MeetScribe/Processing/FinalizeJob.swift
+      - path: MeetScribe/Processing/ResamplingReader.swift
+      - path: MeetScribe/Processing/CAFRepair.swift
+      - path: MeetScribe/Storage/MeetingLibrary.swift
+      - path: MeetScribe/Transcript/TranscriptModel.swift
+      - path: MeetScribe/Transcript/ConversationBuilder.swift
+      - path: MeetScribe/Transcript/SpeakerLabeling.swift
+      - path: MeetScribe/Transcript/TranscriptFormatter.swift
+      - path: MeetScribe/Transcript/TranscribeJob.swift
+      - path: MeetScribe/Claude/ClaudeConfig.swift
+      - path: MeetScribe/Claude/ClaudeStatus.swift
+      - path: MeetScribe/Claude/ClaudeRequests.swift
+      - path: MeetScribe/Claude/ConnectorProcesses.swift
+      - path: MeetScribe/App/LibraryRules.swift
+      - path: MeetScribe/Storage/RecordingCleaner.swift
+      - path: MeetScribe/Storage/ConnectorHeartbeat.swift
+      - path: MeetScribe/Storage/RunningProcesses.swift
+      - path: MCP/MCPServer.swift
+    settings:
+      base:
+        PRODUCT_NAME: MeetScribeTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.lifetrenz.meetscribe.tests
+        GENERATE_INFOPLIST_FILE: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+
+schemes:
+  MeetScribe:
+    build:
+      targets:
+        MeetScribe: all
+        MeetScribeTests: [test]
+    test:
+      targets:
+        - MeetScribeTests

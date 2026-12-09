@@ -1,0 +1,56 @@
+{
+ "output": "03-minutes-with-claude.mp4",
+ "voice": "com.apple.siri.natural.Riya",
+ "slides": [
+  {
+   "image": null,
+   "heading": "Minutes of meeting with Claude",
+   "caption": "From transcript to MOM in one click.",
+   "narration": "Here's how Claude turns a meeting into minutes, in one click."
+  },
+  {
+   "image": "../tutorial/images/16-settings-claude-not-connected.png",
+   "heading": "Connect once",
+   "caption": "Settings, then Connect to Claude.",
+   "narration": "First, connect MeetScribe to Claude, just once: open Settings, and click Connect to Claude."
+  },
+  {
+   "image": "../tutorial/images/17-settings-claude-restart.png",
+   "heading": "Restart Claude once",
+   "caption": "Quit and reopen the Claude app so it loads MeetScribe.",
+   "narration": "Then quit and reopen the Claude app once, so it loads MeetScribe. In Claude Code, start a new session."
+  },
+  {
+   "image": "../tutorial/images/15-settings.png",
+   "heading": "Ready",
+   "caption": "Settings shows: in use.",
+   "narration": "When Settings says in use, you're ready."
+  },
+  {
+   "image": "../tutorial/images/07-claude-chat-opened.png",
+   "heading": "Press the sparkles",
+   "caption": "A new Claude chat opens with the request, naming the meeting. Press Return.",
+   "narration": "Now press the sparkles button next to a meeting. Claude opens a new chat with the request typed in, naming the meeting. Press Return. If the box is empty, paste: the request is on the clipboard."
+  },
+  {
+   "image": "../tutorial/images/21-minutes.png",
+   "heading": "The MOM is saved with the meeting",
+   "caption": "Titled and saved under the meeting's name: MOM - Lab release sync.",
+   "narration": "Claude reads the transcript, writes the minutes with decisions and action items, and saves them with the meeting, under the meeting's name. The row then shows MOM, with a tick."
+  },
+  {
+   "image": "../tutorial/images/09-claude-restart-needed.png",
+   "heading": "Always a clear message",
+   "caption": "If something is missing, the row says what to do.",
+   "narration": "If something is missing, for example Claude has not been restarted yet, the message under the row tells you what to do."
+  },
+  {
+   "image": "../tutorial/images/08-claude-not-connected.png",
+   "heading": "Not connected yet?",
+   "caption": "Connect straight from the message.",
+   "narration": "And if MeetScribe is not connected yet, you can connect right from the message."
+  }
+ ],
+ "music": "music-bed.m4a",
+ "musicLevel": -8
+}

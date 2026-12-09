@@ -1,0 +1,44 @@
+{
+ "output": "02-transcripts.mp4",
+ "voice": "com.apple.siri.natural.Riya",
+ "slides": [
+  {
+   "image": null,
+   "heading": "Transcripts",
+   "caption": "Who said what, made on your Mac.",
+   "narration": "MeetScribe turns every recording into a conversation transcript, right on your Mac."
+  },
+  {
+   "image": "../tutorial/images/05-saving-and-transcribing.png",
+   "heading": "Transcribed automatically",
+   "caption": "After saving, the row shows the progress.",
+   "narration": "After each meeting, MeetScribe transcribes it on your Mac. The row shows the progress."
+  },
+  {
+   "image": "../tutorial/images/02-ready-to-record.png",
+   "heading": "The right language",
+   "caption": "Pick the spoken language before you start. A new language downloads once.",
+   "narration": "The transcript is only as good as its language. Pick the spoken language before you start, or transcribe again in another language later. For English mixed with an Indian language, try Mixed Indian languages. The first time you use a language, its speech model downloads once."
+  },
+  {
+   "image": "../tutorial/images/20-transcript.png",
+   "heading": "A conversation, with times",
+   "caption": "Your lines carry your name; the other side, the participant's name. Speaker echo is removed.",
+   "narration": "Click the speech bubble to open the transcript. Each paragraph shows the time and the speaker: your name for your microphone, and the participant's name for the other side. Echo from your speakers is removed from your lines."
+  },
+  {
+   "image": "../tutorial/images/11-participant-names.png",
+   "heading": "Fix names",
+   "caption": "More, Participant Names. The transcript is redone with them.",
+   "narration": "If a name is missing or wrong, use More, then Participant Names. The transcript is redone with the names."
+  },
+  {
+   "image": "../tutorial/images/18-transcription-failed-previous-kept.png",
+   "heading": "Re-runs are safe",
+   "caption": "If a new run fails, the previous transcript is kept.",
+   "narration": "You can transcribe again, also in another language. If a new run fails, the previous transcript is kept."
+  }
+ ],
+ "music": "music-bed.m4a",
+ "musicLevel": -8
+}

@@ -1,0 +1,28 @@
+{
+ "CLD-01": {
+  "actual": "Run by you on 3 Dec 08:46: the app logged 'Connected to the Claude desktop app' and 'Connected to Claude Code (~/.local/bin/claude)'; both config files list /Applications/MeetScribe.app/Contents/MacOS/meetscribe-mcp (live read-only check).",
+  "date": "2026-12-03",
+  "status": "Pass"
+ },
+ "CLD-11": {
+  "actual": "This Claude Code session called the connector: list_meetings showed only the 2 meetings you had shared (Test 2, Meeting), get_transcript read 'Test 2', save_document saved MOM.md into its documents folder.",
+  "date": "2026-12-03",
+  "status": "Pass"
+ },
+ "HLP-02": {
+  "actual": "Narration approved by you on 7 Dec 2026 (Siri voice Riya over the Trainer video's music). Playing the videos inside the Help window is still to be checked by hand."
+ },
+ "INS-01": {
+  "actual": "scripts/build.sh --test --install on 7 Dec: unit tests passed, built the help, signed with the Apple Development certificate (permissions kept), installed to /Applications and started (exit 0).",
+  "date": "2026-12-07",
+  "status": "Pass"
+ },
+ "MNG-07": {
+  "actual": "Also run by you on 3 Dec 08:46: Clear\u2026 moved your 3 recordings to the Trash ('Moved 3 recordings to the Trash')."
+ },
+ "UI-01": {
+  "actual": "All 22 rendered states reviewed by eye (contact sheets): no clipping; disabled icons dimmed; notices fit the panel. The panel's middle now scrolls when taller than the screen (checked with a 500 pt limit).",
+  "date": "2026-12-07",
+  "status": "Pass"
+ }
+}
