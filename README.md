@@ -245,7 +245,8 @@ calendar automation.
 
 Requirements: Xcode 26 or later (macOS 26 SDK) and
 [XcodeGen](https://github.com/yonaskolb/XcodeGen). The app itself runs on macOS 14.4+
-(transcripts need macOS 26+).
+(transcripts need macOS 26+). The app is built for Apple Silicon (M1 or newer) only;
+Intel Macs are not supported.
 
 ```bash
 scripts/build.sh              # build + sign -> build.noindex/MeetScribe.app

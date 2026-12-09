@@ -37,6 +37,10 @@ settings:
     Release:
       # Size: -Osize, and local symbols stripped from the shipped executables (the
       # dSYM keeps them for crash reports). Saves about 17 MB; see docs/CHANGELOG.md.
+      # Apple Silicon only (M1 or newer): saves another 19 MB. Intel Macs are not
+      # supported; Apple's speech engine and FluidAudio are not confirmed on Intel.
+      ARCHS: arm64
+      ONLY_ACTIVE_ARCH: NO
       SWIFT_OPTIMIZATION_LEVEL: "-Osize"
       DEPLOYMENT_POSTPROCESSING: YES
       STRIP_INSTALLED_PRODUCT: YES

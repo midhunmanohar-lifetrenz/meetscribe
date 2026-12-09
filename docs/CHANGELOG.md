@@ -3,7 +3,8 @@
 ## 9 Dec 2026 — smaller app
 
 - Release builds use `-Osize` and strip local symbols: the app went from 92 MB to 77 MB (the program from 49 MB to 35 MB; the DMG from 66 MB to a smaller, LZMA-compressed image). Crash reports stay readable through the dSYM.
-- Not changed: the 21 MB speaker models (shrinking them risks accuracy), the Help videos (already about 0.4 Mbit/s) and Intel support. An Apple-Silicon-only build would be 58 MB, but Intel support for Apple's speech engine and FluidAudio is unconfirmed either way.
+- Apple Silicon only (M1 or newer): the Intel code is gone, the app is now 59 MB (the program 17 MB). Intel Macs can no longer run it. Reason: only four Intel Mac models run macOS 26, macOS 27 needs Apple Silicon, and Apple's speech engine and FluidAudio are not confirmed on Intel.
+- Not changed: the 21 MB speaker models (shrinking them risks accuracy) and the Help videos (already about 0.4 Mbit/s).
 
 ## 9 Dec 2026 (later): Accuracy, measured
 
