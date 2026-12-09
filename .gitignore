@@ -10,3 +10,6 @@ xcuserdata/
 
 # Built by scripts/docs/build-help.sh from docs/tutorial and docs/videos
 MeetScribe/Help/
+
+# Release files
+dist/
