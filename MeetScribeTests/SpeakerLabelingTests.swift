@@ -114,3 +114,17 @@ final class SpeakerLabelingTests: XCTestCase {
         XCTAssertTrue(md.contains("Others:** First point.") || md.contains("Others:**"), md)
     }
 }
+
+final class SpeakerLabelingNearestTests: XCTestCase {
+    func testPhraseWithNoSpeechAroundItJoinsTheNearestVoice() {
+        let spans = [SpeakerSpan(start: 0, end: 5, speaker: 1), SpeakerSpan(start: 20, end: 25, speaker: 2)]
+        let out = SpeakerLabeling.label([RawSegment(start: 6.5, end: 7.5, text: "Okay")], spans: spans)
+        XCTAssertEqual(out.first?.speaker, "Speaker 1")
+    }
+
+    func testPhraseFarFromAnySpeechStaysUnlabelled() {
+        let spans = [SpeakerSpan(start: 0, end: 5, speaker: 1), SpeakerSpan(start: 40, end: 45, speaker: 2)]
+        let out = SpeakerLabeling.label([RawSegment(start: 20, end: 21, text: "Hello")], spans: spans)
+        XCTAssertNil(out.first?.speaker)
+    }
+}

@@ -1,5 +1,11 @@
 # Changes
 
+## 10 Dec 2026 — speaker labels fixed, log file
+
+- Fixed: speaker separation never worked in the installed app (the first-run copy of the models did not create its folder, then the hash list was misread), so every meeting-side line stayed "Others". Both are fixed and tested (a test now checks all 25 bundled model files). On a real 52-minute recording it finds 4 voices in 24 s.
+- Short phrases the voice model finds no speech for now join the nearest voice within 4 s: "Others" lines in that recording went from 63 to 11.
+- New: a log file at `~/Library/Logs/MeetScribe/MeetScribe.log` (about 1 MB plus one older file; no transcript text) and a "Show log file" button in settings. Transcription and speaker-separation steps are logged with timings.
+
 ## 9 Dec 2026 — smaller app
 
 - Release builds use `-Osize` and strip local symbols: the app went from 92 MB to 77 MB (the program from 49 MB to 35 MB; the DMG from 66 MB to a smaller, LZMA-compressed image). Crash reports stay readable through the dSYM.

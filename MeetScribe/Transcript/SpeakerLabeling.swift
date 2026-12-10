@@ -25,6 +25,9 @@ enum SpeakerLabeling {
     /// A run of at most this many words between two runs of one voice belongs to it
     /// (the voice model's boundaries are only accurate to a fraction of a second).
     static let blipWords = 2
+    /// A recognised phrase the voice model found no speech for (a short reply, a quiet
+    /// word) goes to the voice that speaks nearest to it, if within this many seconds.
+    static let nearestVoiceSeconds = 4.0
 
     static func name(_ speaker: Int) -> String { "Speaker \(speaker)" }
 
@@ -32,7 +35,7 @@ enum SpeakerLabeling {
 
     /// The voice that speaks most between `start` and `end`; with no overlap, the nearest
     /// span within `tolerance`.
-    static func speaker(from start: Double, to end: Double, in spans: [SpeakerSpan]) -> Int? {
+    static func speaker(from start: Double, to end: Double, in spans: [SpeakerSpan], tolerance: Double = SpeakerLabeling.tolerance) -> Int? {
         var overlap: [Int: Double] = [:]
         for span in spans where span.end > start && span.start < max(end, start + 0.01) {
             overlap[span.speaker, default: 0] += min(span.end, max(end, start + 0.01)) - max(span.start, start)
@@ -61,6 +64,7 @@ enum SpeakerLabeling {
 
     private static func labelled(_ segment: RawSegment, spans: [SpeakerSpan]) -> [RawSegment] {
         let wholeVoice = speaker(from: segment.start, to: segment.end, in: spans)
+            ?? speaker(from: segment.start, to: segment.end, in: spans, tolerance: nearestVoiceSeconds)
         guard segment.words.count >= 2 else {
             var single = segment
             single.speaker = wholeVoice.map(name)

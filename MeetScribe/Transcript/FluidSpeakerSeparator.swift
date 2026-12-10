@@ -1,5 +1,4 @@
 import AVFAudio
-import CryptoKit
 import FluidAudio
 import Foundation
 
@@ -13,11 +12,9 @@ import Foundation
 /// replaced from the app, never fetched.
 struct FluidSpeakerSeparator: SpeakerSeparating {
     enum Failure: LocalizedError {
-        case modelsMissing, modelsDamaged, tooLong, unreadable(String)
+        case tooLong, unreadable(String)
         var errorDescription: String? {
             switch self {
-            case .modelsMissing: "the speaker models are missing from the app"
-            case .modelsDamaged: "the speaker models did not pass their check"
             case .tooLong: "the recording is longer than 4 hours"
             case .unreadable(let why): "the audio could not be read: \(why)"
             }
@@ -56,47 +53,15 @@ struct FluidSpeakerSeparator: SpeakerSeparating {
 
     /// The folder holding `speaker-diarization/`, verified against the bundled hashes.
     static func preparedModels() async throws -> URL {
-        guard let bundled = Bundle.main.resourceURL?.appendingPathComponent("SpeakerModels", isDirectory: true),
-              FileManager.default.fileExists(atPath: bundled.appendingPathComponent("models.sha256").path)
-        else { throw Failure.modelsMissing }
+        guard let bundled = Bundle.main.resourceURL?.appendingPathComponent("SpeakerModels", isDirectory: true)
+        else { throw SpeakerModelStore.Failure.missing }
         let support = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
             .appendingPathComponent("MeetScribe/SpeakerModels", isDirectory: true)
         if checkedOnce.isVerified(support) { return support }
-
-        let manifest = try Self.manifest(at: bundled.appendingPathComponent("models.sha256"))
-        if !verify(manifest, in: support) {
-            try? FileManager.default.removeItem(at: support)
-            try FileManager.default.createDirectory(at: support.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try FileManager.default.copyItem(at: bundled.appendingPathComponent("speaker-diarization"), to: support.appendingPathComponent("speaker-diarization"))
-            guard verify(manifest, in: support) else { throw Failure.modelsDamaged }
-        }
+        try SpeakerModelStore.prepare(bundled: bundled, support: support)
         checkedOnce.markVerified(support)
+        Log.store.notice("Speaker models ready")
         return support
-    }
-
-    /// Lines "<sha256>  <size>  <path inside the models folder>".
-    static func manifest(at url: URL) throws -> [(hash: String, path: String)] {
-        try String(contentsOf: url, encoding: .utf8).split(separator: "\n").compactMap { line in
-            let parts = line.split(separator: " ", maxSplits: 2, omittingEmptySubsequences: true)
-            guard parts.count == 3, parts[0].count == 64, !line.hasPrefix("#") else { return nil }
-            return (String(parts[0]), String(parts[2]))
-        }
-    }
-
-    static func verify(_ manifest: [(hash: String, path: String)], in folder: URL) -> Bool {
-        guard !manifest.isEmpty else { return false }
-        for entry in manifest {
-            guard sha256(of: folder.appendingPathComponent(entry.path)) == entry.hash else { return false }
-        }
-        return true
-    }
-
-    static func sha256(of url: URL) -> String? {
-        guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
-        defer { try? handle.close() }
-        var hasher = SHA256()
-        while let data = try? handle.read(upToCount: 4 << 20), !data.isEmpty { hasher.update(data: data) }
-        return hasher.finalize().map { String(format: "%02x", $0) }.joined()
     }
 
     // MARK: Audio

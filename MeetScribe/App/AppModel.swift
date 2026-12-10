@@ -245,6 +245,7 @@ final class AppModel {
         guard !didLaunch else { return }
         didLaunch = true
         Log.app.notice("MeetScribe \(Self.appVersion, privacy: .public) launched")
+        AppLogFile.shared.start()
         observers.append(DistributedNotificationCenter.default().addObserver(
             forName: Self.forwardedURLNotification,
             object: nil,
@@ -470,6 +471,17 @@ final class AppModel {
     }
 
     // MARK: Files
+
+    /// Shows the log file in Finder (up to date as of now).
+    func showLog() {
+        AppLogFile.shared.flush()
+        let url = AppLogFile.url
+        if FileManager.default.fileExists(atPath: url.path) {
+            NSWorkspace.shared.activateFileViewerSelecting([url])
+        } else {
+            NSWorkspace.shared.open(url.deletingLastPathComponent())
+        }
+    }
 
     func openRecordingsFolder() {
         try? store.ensureRoot()

@@ -943,6 +943,15 @@ private struct SettingsSection: View {
                 }
                 .font(.callout)
 
+                VStack(alignment: .leading, spacing: 2) {
+                    Button("Show log file") { model.showLog() }
+                        .font(.callout)
+                    Text("What MeetScribe did and any errors, with times (no transcript text). Handy when something looks wrong.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
                 if model.transcriptionAvailable {
                     TranscriptLanguagePicker(title: "Transcript language")
 

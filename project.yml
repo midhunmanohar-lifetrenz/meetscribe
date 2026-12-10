@@ -133,6 +133,7 @@ targets:
     sources:
       - path: MeetScribeTests
       - path: MeetScribe/Support/Log.swift
+      - path: MeetScribe/Support/AppLogFile.swift
       - path: MeetScribe/Support/HostClock.swift
       - path: MeetScribe/Support/URLCommand.swift
       - path: MeetScribe/Support/HelpAnchors.swift
@@ -152,6 +153,7 @@ targets:
       - path: MeetScribe/Transcript/TranscriptModel.swift
       - path: MeetScribe/Transcript/ConversationBuilder.swift
       - path: MeetScribe/Transcript/SpeakerLabeling.swift
+      - path: MeetScribe/Transcript/SpeakerModelStore.swift
       - path: MeetScribe/Transcript/TranscriptFormatter.swift
       - path: MeetScribe/Transcript/TranscribeJob.swift
       - path: MeetScribe/Claude/ClaudeConfig.swift

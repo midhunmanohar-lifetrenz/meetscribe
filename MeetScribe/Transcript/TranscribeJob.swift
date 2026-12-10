@@ -64,6 +64,8 @@ enum TranscribeJob {
         let hadTranscript = StoredSession(folder: folder, metadata: metadata).transcriptMarkdownURL != nil
         let participants = (metadata.participants ?? []).filter { !$0.isEmpty }
         let othersName = participants.count == 1 ? participants[0] : "Others"
+        let startedAt = Date()
+        Log.store.notice("Transcribing \(folder.lastPathComponent, privacy: .public) (\(options.language, privacy: .public), speakers \(options.separateSpeakers ? "on" : "off", privacy: .public))")
 
         // Keep the file names and language of an earlier transcript: it stays readable
         // meanwhile and is described correctly if this run fails.
@@ -121,9 +123,11 @@ enum TranscribeJob {
                let systemFile = tracks.first(where: { $0.0 == .system })?.1,
                let systemLines = results[.system], !systemLines.isEmpty {
                 do {
+                    let separationStart = Date()
                     let spans = try await separator.spans(for: systemFile)
                     try Task.checkCancellation()
                     let voices = SpeakerLabeling.voiceCount(spans)
+                    Log.store.notice("Speaker separation: \(voices, privacy: .public) voice(s) in \(spans.count, privacy: .public) stretches, \(String(format: "%.1f", Date().timeIntervalSince(separationStart)), privacy: .public) s")
                     results[.system] = SpeakerLabeling.label(systemLines, spans: spans)
                     if voices >= SpeakerLabeling.minimumVoices {
                         speakerNotes.append("Speakers on the meeting side were told apart by their voices (\(voices) found, experimental) and are numbered in the order they first speak; their names are not known, and short replies may be given to the wrong speaker.")
@@ -175,7 +179,7 @@ enum TranscribeJob {
             info.removedEchoLines = document.removedEchoLines
             info.error = nil
             info.note = trackProblems.isEmpty ? nil : trackProblems.joined(separator: " ")
-            Log.store.notice("Transcribed \(folder.lastPathComponent, privacy: .public): \(document.turns.count, privacy: .public) turns, \(document.removedEchoLines, privacy: .public) echo lines removed")
+            Log.store.notice("Transcribed \(folder.lastPathComponent, privacy: .public): \(document.turns.count, privacy: .public) turns, \(document.removedEchoLines, privacy: .public) echo lines removed, \(String(format: "%.0f", Date().timeIntervalSince(startedAt)), privacy: .public) s")
         } catch is CancellationError {
             // The app is quitting: leave "running" so the next launch finishes the job.
             info.status = .running

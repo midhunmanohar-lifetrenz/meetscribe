@@ -40,6 +40,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         let model = AppModel.shared
+        Log.app.notice("MeetScribe quitting")
+        AppLogFile.shared.flush()
         // A copy that is handing over to the running instance never launched fully.
         guard model.hasLaunched else { return .terminateNow }
         guard model.needsCleanShutdown else { return .terminateNow }
