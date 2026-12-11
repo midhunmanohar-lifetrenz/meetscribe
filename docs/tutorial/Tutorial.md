@@ -200,6 +200,7 @@ Example: `open "meetscribe://start?title=Lab%20release%20sync&with=Vandha"`
 
 | Problem | Fix |
 |---|---|
+| "The microphone could not be started ('stop' 1937010544)" | The Mac's audio service (Core Audio) is not responding, so Google Meet cannot use the mic either. MeetScribe tries four times; if it still fails, quit MeetScribe, open Terminal and run `sudo killall coreaudiod` (it asks for your Mac password; sound cuts out for a second), refresh the Meet tab, then record again. If that does not help, restart the Mac. Settings > **Show log file** shows what happened. |
 | Meeting audio meter stays flat | Press ↻ / **Reconnect**. Check System Settings > Privacy & Security > Screen & System Audio Recording lists MeetScribe. |
 | "The microphone is sending pure silence" | Allow MeetScribe under Privacy & Security > Microphone, then quit and reopen it. |
 | Nothing happens in Claude after the sparkles | Read the message under the row. Usually: restart the Claude app once after connecting. Settings > Claude > **How it works…** opens the Claude part of this guide. |

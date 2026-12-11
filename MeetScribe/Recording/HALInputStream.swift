@@ -84,8 +84,11 @@ final class HALInputStream: @unchecked Sendable {
     /// callback runs after this returns.
     func stop() {
         guard let procID else { return }
-        AudioDeviceStop(device, procID)
-        AudioDeviceDestroyIOProcID(device, procID)
+        let stopped = AudioDeviceStop(device, procID)
+        let destroyed = AudioDeviceDestroyIOProcID(device, procID)
+        if stopped != noErr || destroyed != noErr {
+            Log.audio.error("Releasing the audio device reported \(CoreAudioHelpers.describe(stopped != noErr ? stopped : destroyed), privacy: .public)")
+        }
         self.procID = nil
     }
 

@@ -1,5 +1,10 @@
 # Changes
 
+## 11 Dec 2026 — microphone start more robust
+
+- Case: after a recording the next one showed "The microphone could not be started ('stop' 1937010544)" and only the meeting audio was recorded. The log showed the error at the start of that recording, with no leftover capture device from MeetScribe: macOS's audio service (Core Audio) was not responding.
+- The microphone now gets four tries (0.8 s apart) before MeetScribe gives up, the message names the likely cause, and failures when releasing an audio device are logged. Help > Troubleshooting has the fix (`sudo killall coreaudiod`, or restart the Mac).
+
 ## 10 Dec 2026 — speaker labels fixed, log file
 
 - Fixed: speaker separation never worked in the installed app (the first-run copy of the models did not create its folder, then the hash list was misread), so every meeting-side line stayed "Others". Both are fixed and tested (a test now checks all 25 bundled model files). On a real 52-minute recording it finds 4 voices in 24 s.

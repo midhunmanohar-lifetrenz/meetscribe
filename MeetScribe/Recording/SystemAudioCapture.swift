@@ -123,11 +123,13 @@ final class SystemAudioCapture: RingCapture, @unchecked Sendable {
         stream = nil
         ring.finishProducing()
         if aggregateID != kAudioObjectUnknown {
-            AudioHardwareDestroyAggregateDevice(aggregateID)
+            let status = AudioHardwareDestroyAggregateDevice(aggregateID)
+            if status != noErr { Log.audio.error("System audio: removing the capture device reported \(CoreAudioHelpers.describe(status), privacy: .public)") }
             aggregateID = AudioObjectID(kAudioObjectUnknown)
         }
         if tapID != kAudioObjectUnknown {
-            AudioHardwareDestroyProcessTap(tapID)
+            let status = AudioHardwareDestroyProcessTap(tapID)
+            if status != noErr { Log.audio.error("System audio: removing the audio tap reported \(CoreAudioHelpers.describe(status), privacy: .public)") }
             tapID = AudioObjectID(kAudioObjectUnknown)
         }
     }

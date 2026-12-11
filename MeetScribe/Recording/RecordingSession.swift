@@ -154,16 +154,35 @@ final class RecordingSession {
                 sessionStartHostTime: startHostTime,
                 pauses: pauses
             )
-            let capture = MicrophoneCapture(writer: writer)
-            do {
-                micName = try await Task.detached(priority: .userInitiated) {
-                    try capture.start()
-                }.value
-                micWriter = writer
-                micCapture = capture
-            } catch {
-                writer.close()
-                warnings.append("The microphone could not be started (\(error.localizedDescription)), so only the meeting audio is recorded.")
+            // macOS sometimes answers "audio service not running" ('stop') while its audio
+            // service is busy or restarting: try again a few times before giving up.
+            var attempt = 1
+            while true {
+                let capture = MicrophoneCapture(writer: writer)
+                do {
+                    micName = try await Task.detached(priority: .userInitiated) {
+                        try capture.start()
+                    }.value
+                    micWriter = writer
+                    micCapture = capture
+                    if attempt > 1 { Log.audio.notice("Microphone started on attempt \(attempt, privacy: .public)") }
+                    break
+                } catch {
+                    capture.stop()
+                    if error is CoreAudioError, attempt < Self.micStartAttempts {
+                        Log.audio.notice("Microphone start attempt \(attempt, privacy: .public) failed (\(error.localizedDescription, privacy: .public)); trying again")
+                        attempt += 1
+                        try? await Task.sleep(for: .milliseconds(800))
+                        continue
+                    }
+                    writer.close()
+                    var message = "The microphone could not be started (\(error.localizedDescription)), so only the meeting audio is recorded."
+                    if (error as? CoreAudioError)?.status == Self.audioServiceNotRunning {
+                        message += " The Mac's audio service is not responding: quit other audio apps and try again, or restart the Mac (Help > Troubleshooting has the one-line fix)."
+                    }
+                    warnings.append(message)
+                    break
+                }
             }
         }
 
@@ -199,6 +218,11 @@ final class RecordingSession {
             startWarnings: warnings
         )
     }
+
+    /// Tries to open the microphone this many times when Core Audio reports an error.
+    static let micStartAttempts = 4
+    /// 'stop' (kAudioHardwareNotRunningError): the audio service is not running.
+    static let audioServiceNotRunning = OSStatus(bitPattern: 0x73746F70)
 
     // MARK: Pause
 
