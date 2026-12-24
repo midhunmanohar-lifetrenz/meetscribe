@@ -83,7 +83,6 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.lifetrenz.meetscribe
         PRODUCT_NAME: MeetScribe
         INFOPLIST_FILE: MeetScribe/Info.plist
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_ENTITLEMENTS: MeetScribe/MeetScribe.entitlements
         ENABLE_HARDENED_RUNTIME: YES
