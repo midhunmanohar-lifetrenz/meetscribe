@@ -342,3 +342,13 @@ Recording other people can require their consent. Tell participants you are reco
 and follow your company's policy. MeetScribe never uploads audio. Transcription runs on
 the Mac. Claude reads only transcript text, only of meetings you send to it, and only
 when you ask; keep patient data out of meetings you share where policy requires it.
+
+## Third-party software and models
+
+- **FluidAudio** (Fluid Inference, Apache License 2.0): speaker separation code,
+  <https://github.com/FluidInference/FluidAudio>, pinned to version 0.18.6.
+- **Speaker models** (bundled in `MeetScribe/SpeakerModels`, checked against
+  `models.sha256` before use): Core ML conversions of the pyannote speaker models by
+  Fluid Inference, licensed CC-BY-4.0, <https://huggingface.co/FluidInference>. They run
+  on this Mac only; MeetScribe never downloads them.
+- **Apple Speech** (macOS 26): on-device transcription, part of macOS.
